@@ -30,8 +30,8 @@ Environment=EMBEDDING_PROVIDER=local
 # itself when the base URL has no path, so the bare host is correct.
 Environment=AGENTMEMORY_LLM_PROVIDER=openai
 Environment=OPENAI_BASE_URL=http://192.168.8.4:9931
-Environment=OPENAI_API_KEY=local
-Environment=OPENAI_MODEL=local/Huihui-Qwen3.8-27B:Q4_K_XL
+EnvironmentFile=%h/.config/agentmemory/router.env
+Environment=OPENAI_MODEL=huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF:Q4_K_XL
 Environment=OPENAI_REASONING_EFFORT=none
 Environment=AGENTMEMORY_LLM_NOTHINK=1
 # The 27B on brainz shares its 4 slots with interactive sessions, so calls can be slow: 15 min per LLM call,
