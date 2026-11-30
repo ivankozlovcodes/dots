@@ -115,3 +115,10 @@ if ! shopt -oq posix; then
   fi
 fi
 export PATH="$HOME/.local/bin:$PATH"
+
+# agentmemory for pi
+export AGENTMEMORY_URL=http://127.0.0.1:3111
+# One memory scope for every pi session; minerva's memories live under this name.
+export AGENTMEMORY_PROJECT_NAME=minerva
+# Don't store untrusted web content as memory (memory-poisoning risk).
+export AGENTMEMORY_CAPTURE_DENY=web_search,fetch_content,browser
