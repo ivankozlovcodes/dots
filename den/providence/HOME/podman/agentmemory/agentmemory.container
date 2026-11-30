@@ -1,0 +1,44 @@
+[Unit]
+Description=agentmemory
+After=network-online.target
+
+[Container]
+ContainerName=agentmemory
+# Pinned release; bump deliberately, never latest.
+Image=docker.io/ghumarerohit/agentmemory:0.9.33
+PublishPort=127.0.0.1:3111:3111
+PublishPort=127.0.0.1:3113:3113
+Environment=VIEWER_ALLOWED_HOSTS=localhost:3113,127.0.0.1:3113
+Environment=VIEWER_ALLOWED_ORIGINS=http://localhost:3113,http://127.0.0.1:3113
+# Host podman = container node (uid 1000). User=0: the entrypoint must start as root to gosu to node.
+UserNS=keep-id:uid=1000,gid=1000
+User=0
+Volume=%h/appdata/agentmemory:/data
+Environment=TZ=America/Los_Angeles
+Environment=III_TELEMETRY_ENABLED=false
+Environment=MALLOC_ARENA_MAX=2
+Secret=agentmemory_secret,type=env,target=AGENTMEMORY_SECRET
+Environment=EMBEDDING_PROVIDER=local
+Environment=AGENTMEMORY_LLM_PROVIDER=openai
+Environment=OPENAI_BASE_URL=http://192.168.8.4:9931
+EnvironmentFile=%h/.config/agentmemory/router.env
+Environment=OPENAI_MODEL=huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF:Q4_K_XL
+Environment=OPENAI_REASONING_EFFORT=none
+Environment=AGENTMEMORY_LLM_NOTHINK=1
+# brainz shares its slots with interactive sessions; the 2 min default made most summaries time out.
+Environment=AGENTMEMORY_LLM_TIMEOUT_MS=900000
+Environment=AGENTMEMORY_SUMMARY_TIMEOUT_MS=900000
+Environment=AGENTMEMORY_AUTO_COMPRESS=false
+Environment=GRAPH_EXTRACTION_ENABLED=true
+HealthCmd=node -e 'fetch("http://127.0.0.1:3111/agentmemory/livez").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))'
+HealthStartPeriod=60s
+HealthTimeout=5s
+HealthInterval=30s
+HealthRetries=3
+
+[Service]
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
