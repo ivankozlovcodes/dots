@@ -1,0 +1,16 @@
+[Unit]
+Description=nginx (name-based proxy for .den services)
+After=network-online.target
+
+[Container]
+ContainerName=nginx
+Image=docker.io/library/nginx:1.28-alpine
+PublishPort=8081:80
+Volume=/home/iv/git/dots/den/providence/HOME/podman/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+[Service]
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

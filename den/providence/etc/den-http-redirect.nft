@@ -1,0 +1,13 @@
+#!/usr/sbin/nft -f
+# Port 80 -> 8081, where rootless nginx listens. Keeps ip_unprivileged_port_start at 1024.
+destroy table inet den_http
+table inet den_http {
+	chain pre {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local tcp dport 80 redirect to :8081
+	}
+	chain out {
+		type nat hook output priority -100; policy accept;
+		fib daddr type local tcp dport 80 redirect to :8081
+	}
+}
