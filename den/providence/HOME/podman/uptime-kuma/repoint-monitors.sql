@@ -6,4 +6,5 @@ UPDATE monitor SET url='http://providence.den:7875/health' WHERE id=7;          
 UPDATE monitor SET url='http://providence.den:5055' WHERE id=8;                     -- seerr
 UPDATE monitor SET url='http://providence.den:7876' WHERE id=9;                     -- bazarr
 UPDATE monitor SET url='http://providence.den:8888' WHERE id=12;                    -- searxng
+UPDATE monitor SET url='http://192.168.8.5:8080/alive' WHERE id=11;                 -- vaultwarden
 UPDATE monitor SET active=0 WHERE id IN (2,6,10);  -- docker checks already covered by http monitors (jellyfin, seerr, vaultwarden)
