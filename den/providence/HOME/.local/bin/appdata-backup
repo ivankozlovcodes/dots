@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+
+UNITS="radarr sonarr prowlarr bazarr qbittorrent jellyfin seerr vaultwarden immich-server immich-machine-learning uptime-kuma agentmemory"
+DEST=$HOME/nas/backups/media-stack
+
+mountpoint -q "$HOME/nas" || { echo "NAS not mounted, aborting"; exit 1; }
+mkdir -p "$DEST"
+
+trap 'systemctl --user start $UNITS' EXIT
+systemctl --user stop $UNITS
+
+# podman unshare: files owned by rootless-container subuids are readable inside the user namespace.
+# immich pgdata is covered by the pg_dump below.
+podman unshare tar czf "$DEST/appdata-$(date +%F).tar.gz" -C "$HOME" --exclude='immich/pgdata' --exclude='appdata/*.1414' appdata
+
+podman exec systemd-immich-database pg_dump --clean --if-exists --dbname=immich --username=postgres | gzip > "$DEST/immich-db-$(date +%F).sql.gz"
+
+ls -1t "$DEST"/appdata-*.tar.gz | tail -n +5 | xargs -r rm
+ls -1t "$DEST"/immich-db-*.sql.gz | tail -n +5 | xargs -r rm
