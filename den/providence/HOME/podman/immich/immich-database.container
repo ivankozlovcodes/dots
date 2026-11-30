@@ -1,0 +1,16 @@
+[Unit]
+Description=Immich Database
+
+[Container]
+Pod=immich.pod
+# Do not upgrade postgres between major versions.
+Image=ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
+Secret=immich_postgress_db_pass,type=env,target=POSTGRES_PASSWORD
+Environment=POSTGRES_USER=postgres
+Environment=POSTGRES_DB=immich
+Environment=POSTGRES_INITDB_ARGS=--data-checksums
+Environment=DB_STORAGE_TYPE=HDD
+Volume=%h/appdata/immich/pgdata:/var/lib/postgresql/data
+
+[Service]
+TimeoutStartSec=900

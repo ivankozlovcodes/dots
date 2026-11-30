@@ -1,0 +1,10 @@
+[Unit]
+Description=Immich Machine Learning
+
+[Container]
+Pod=immich.pod
+Image=ghcr.io/immich-app/immich-machine-learning:v3
+Volume=immich-model-cache:/cache
+
+[Service]
+TimeoutStartSec=900
