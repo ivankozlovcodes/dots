@@ -1,0 +1,12 @@
+[Unit]
+Description=nftables: redirect tcp 80 to rootless nginx on 8081
+After=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/den-http-redirect.nft
+ExecStop=/usr/sbin/nft destroy table inet den_http
+
+[Install]
+WantedBy=multi-user.target
