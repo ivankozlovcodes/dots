@@ -1,0 +1,7 @@
+[Unit]
+Description=Back up providence appdata to the NAS
+OnFailure=notify-failure@%n.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/appdata-backup
